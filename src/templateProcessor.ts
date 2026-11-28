@@ -90,14 +90,8 @@ export class TemplateProcessor {
             filename = article.title || 'Untitled';
         }
         
-        // 限制文件名长度不超过100个字符
-        const MAX_LENGTH = 100;
-        if (filename.length > MAX_LENGTH) {
-            // 如果超过长度限制，截取前100个字符
-            filename = filename.substring(0, MAX_LENGTH);
-        }
-        
-        // 处理文件名安全性
+        // 文件名长度由 generateSafeFileArticleName 按 UTF-8 字节数统一截断，
+        // 避免按字符数截断导致中文等宽字符超出文件系统上限。
         return generateSafeFileArticleName(filename);
     }
 
